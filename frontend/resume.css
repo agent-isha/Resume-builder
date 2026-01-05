@@ -1,0 +1,164 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: #f4f4f4;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 25%;
+  background: #1e1e2f;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 15px;
+}
+
+.section-btn {
+  display: block;
+  background: #2e2e47;
+  color:#eeefef;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.section-btn:hover {
+  background: #e9e9ed;
+}
+
+/* Main preview */
+.preview {
+  flex: 1;
+  background: white;
+  margin: 20px;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+.preview.drag .text{
+    visibility:hidden;
+}
+.preview.filled .text{
+    visibility:hidden;
+}
+
+.resume-section {
+  margin-bottom: 20px;
+}
+
+.resume-section h3 {
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: #eeefef;
+}
+
+.resume-section p {
+  margin: 5px 0;
+  color: #cacaca;
+}
+.save-btn {
+  margin: 20px;
+  padding: 12px 20px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* =====================
+   TEMPLATE PANEL
+===================== */
+
+.templates-panel {
+  width: 30%;
+  background: #ffffff;
+  padding: 15px;
+  border-left: 1px solid #ddd;
+  overflow: hidden;
+}
+
+.templates-panel h3 {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 16px;
+  
+}
+
+.template-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  background: #f9f9f9;
+}
+
+.template-card:hover {
+  background: #eaeaea;
+}
+.main {
+  flex: 1;   /* THIS removes empty space */
+  display: flex;
+  flex-direction: column;
+}
+.template-card.active {
+  border: 2px solid #4f46e5;
+  background: #2e4cad;
+}
+.template-card {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px;
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+.template-card img {
+  width: 100%;
+  height: 140px;          /* ⬅️ control size */
+  object-fit: cover;     /* prevents distortion */
+  border-radius: 4px;
+}
+
+.template-card p {
+  text-align: center;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.template-card:hover {
+  background: #eef2ff;
+  transform: scale(1.02);
+}
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 12px;
+}
+
+
+
+
+
+
+

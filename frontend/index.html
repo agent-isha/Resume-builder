@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume Builder</title>
+
+    <!-- LINKING YOUR CSS -->
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Resume Builder</div>
+
+        <nav class="sections">
+            <button class="section-btn" draggable="true">Personal Info</button>
+            <button class="section-btn" draggable="true">Education</button>
+            <button class="section-btn" draggable="true">Skills</button>
+            <button class="section-btn" draggable="true">Projects</button>
+            <button class="section-btn" draggable="true">Experience</button>
+            <button class="section-btn" draggable="true">Achievements</button>
+            <button class="section-btn" draggable="true">Work Experience</button>
+            <button class="section-btn" draggable="true">certifications</button>
+            <button class="section-btn" draggable="true">Leadership</button>
+            <button class="section-btn" draggable="true">Extra Curicullar Activities</button>
+            <button class="section-btn" draggable="true">volunteer experience</button>
+            <button class="section-btn" draggable="true">Internships</button>
+        </nav>
+
+        <div class="controls">
+            <button id="clear">Clear</button>
+            <button id="download">Download PDF</button>
+        </div>
+    </aside>
+    
+
+
+
+    <!-- Main content -->
+    <main class="main">
+        <header class="topbar">
+            <input id="titleInput" placeholder="Resume Title (e.g., Isha Yadav)">
+            
+        </header>
+        <br
+        <p class="text">Drag sections from the left and drop here</p>
+
+        <div class="preview" id="dropzone"></div>
+        <button id="saveResumeBtn" class="save-btn">Save Resume</button>
+
+    </main>
+    <!-- Templates Panel (RIGHT SIDE) -->
+    <aside class="templates-panel">
+        <h3>Choose Template</h3>
+
+        <div class="template-card">
+            <img src="templates/classic.webp" alt="Classic Template">
+            <p>Classic</p>
+        </div>
+
+        <div class="template-card">
+            <img src="templates/modern.png" alt="Modern Template">
+            <p>Modern</p>
+        </div>
+
+        <div class="template-card">
+            <img src="templates/minimal.png" alt="Minimal Template">
+            <p>Minimal</p>
+        </div>
+
+        <div class="template-card">
+            <img src="templates/ATSfriendly.png" alt="ATS Friendly Template">
+            <p>ATS Friendly</p>
+        </div>
+    </aside>
+
+    
+    
+
+    
+
+
+    <!-- LINKING YOUR JS -->
+    <script src="resume.js"></script>
+
+</body>
+</html>
