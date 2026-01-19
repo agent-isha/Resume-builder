@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Demo Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 2rem;
+            text-align: center;
+            background: #f5f7fa;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .success {
+            background: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Builder Demo</h1>
+        <p>Click the button below to load sample resume data for testing.</p>
+        <button onclick="loadDemoData()">Load Demo Data</button>
+        <button onclick="clearAllData()">Clear All Data</button>
+        <div id="success" class="success"></div>
+    </div>
+
+    <script>
+        function loadDemoData() {
+            const demoResumes = [
+                {
+                    id: 'demo1',
+                    template: 'modern',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    data: {
+                        fullName: 'Jane Smith',
+                        jobTitle: 'Senior Software Engineer',
+                        email: 'jane.smith@email.com',
+                        phone: '(555) 123-4567',
+                        location: 'San Francisco, CA',
+                        linkedin: 'linkedin.com/in/janesmith',
+                        portfolio: 'janesmith.dev',
+                        summary: 'Experienced software engineer with 5+ years of expertise in full-stack development, cloud architecture, and team leadership. Passionate about building scalable applications and mentoring junior developers.',
+                        education: [
+                            {
+                                degree: 'Bachelor of Science',
+                                major: 'Computer Science',
+                                university: 'Stanford University',
+                                year: '2018',
+                                gpa: '3.8'
+                            }
+                        ],
+                        experience: [
+                            {
+                                title: 'Senior Software Engineer',
+                                company: 'Tech Corp',
+                                location: 'San Francisco, CA',
+                                startDate: 'Jan 2020',
+                                endDate: 'Present',
+                                description: '• Led development of microservices architecture serving 10M+ users\n• Reduced API response time by 40% through optimization\n• Mentored team of 5 junior developers\n• Implemented CI/CD pipeline reducing deployment time by 60%'
+                            },
+                            {
+                                title: 'Software Engineer',
+                                company: 'StartUp Inc',
+                                location: 'San Francisco, CA',
+                                startDate: 'Jun 2018',
+                                endDate: 'Dec 2019',
+                                description: '• Built responsive web applications using React and Node.js\n• Collaborated with design team to implement pixel-perfect UIs\n• Improved code coverage from 60% to 85%'
+                            }
+                        ],
+                        skills: 'JavaScript, Python, React, Node.js, AWS, Docker, Kubernetes, PostgreSQL, MongoDB, Git, CI/CD',
+                        projects: [
+                            {
+                                name: 'E-commerce Platform',
+                                technologies: 'React, Node.js, PostgreSQL, Stripe',
+                                description: 'Built full-stack e-commerce platform handling 100k+ transactions monthly with secure payment processing and real-time inventory management.'
+                            },
+                            {
+                                name: 'Analytics Dashboard',
+                                technologies: 'React, D3.js, Python, FastAPI',
+                                description: 'Created interactive data visualization dashboard for business metrics with real-time updates and customizable reports.'
+                            }
+                        ],
+                        certifications: [
+                            {
+                                name: 'AWS Solutions Architect',
+                                issuer: 'Amazon Web Services',
+                                year: '2021'
+                            },
+                            {
+                                name: 'Certified Scrum Master',
+                                issuer: 'Scrum Alliance',
+                                year: '2020'
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 'demo2',
+                    template: 'classic',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    data: {
+                        fullName: 'John Doe',
+                        jobTitle: 'Marketing Manager',
+                        email: 'john.doe@email.com',
+                        phone: '(555) 987-6543',
+                        location: 'New York, NY',
+                        linkedin: 'linkedin.com/in/johndoe',
+                        portfolio: '',
+                        summary: 'Results-driven marketing professional with 7+ years of experience in digital marketing, brand strategy, and campaign management. Proven track record of increasing brand awareness and driving revenue growth.',
+                        education: [
+                            {
+                                degree: 'MBA',
+                                major: 'Marketing',
+                                university: 'NYU Stern',
+                                year: '2017',
+                                gpa: ''
+                            },
+                            {
+                                degree: 'Bachelor of Arts',
+                                major: 'Business Administration',
+                                university: 'Boston University',
+                                year: '2015',
+                                gpa: '3.6'
+                            }
+                        ],
+                        experience: [
+                            {
+                                title: 'Marketing Manager',
+                                company: 'Global Brand Co',
+                                location: 'New York, NY',
+                                startDate: 'Mar 2019',
+                                endDate: 'Present',
+                                description: '• Manage $2M annual marketing budget across digital and traditional channels\n• Increased organic traffic by 150% through SEO optimization\n• Led team of 8 marketing specialists\n• Launched successful product campaigns resulting in 30% revenue increase'
+                            },
+                            {
+                                title: 'Digital Marketing Specialist',
+                                company: 'Creative Agency',
+                                location: 'Boston, MA',
+                                startDate: 'Jan 2017',
+                                endDate: 'Feb 2019',
+                                description: '• Executed social media campaigns reaching 5M+ impressions monthly\n• Improved email marketing conversion rate by 25%\n• Managed Google Ads campaigns with ROI of 400%'
+                            }
+                        ],
+                        skills: 'Digital Marketing, SEO/SEM, Google Analytics, Social Media Marketing, Content Strategy, Email Marketing, Branding, Adobe Creative Suite, Marketing Automation',
+                        projects: [],
+                        certifications: [
+                            {
+                                name: 'Google Analytics Certification',
+                                issuer: 'Google',
+                                year: '2022'
+                            },
+                            {
+                                name: 'HubSpot Inbound Marketing',
+                                issuer: 'HubSpot Academy',
+                                year: '2021'
+                            }
+                        ]
+                    }
+                }
+            ];
+
+            localStorage.setItem('resumes', JSON.stringify(demoResumes));
+            
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = 'Demo data loaded successfully! Go to Profile page to see sample resumes.';
+            successDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                window.location.href = 'profile.html';
+            }, 2000);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all resume data?')) {
+                localStorage.removeItem('resumes');
+                
+                const successDiv = document.getElementById('success');
+                successDiv.textContent = 'All data cleared successfully!';
+                successDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>

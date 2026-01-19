@@ -1,0 +1,193 @@
+╔══════════════════════════════════════════════════════════════╗
+║          RESUME BUILDER - LATEST UPDATES v2.1                 ║
+║          Enhanced Features & Improvements                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+🎉 NEW FEATURES IMPLEMENTED:
+
+═══════════════════════════════════════════════════════════════
+
+✅ 1. DRAG & DROP BUILDER IMPROVEMENTS
+
+❌ Removed: Template selection panel (simplified interface)
+✅ Added: Full-width canvas for better editing space
+✅ Added: Profile links section in sidebar
+   • LinkedIn
+   • GitHub
+   • LeetCode
+   • Gmail
+   • Portfolio
+
+✅ Quick Links Bar:
+   • Links display at top of canvas
+   • Clickable icons with emojis
+   • Auto-updates as you type
+   • Included in PDF downloads
+
+✅ Section Link Feature:
+   • Click 🔗 icon on any section
+   • Add custom URL to section heading
+   • Heading becomes clickable link
+   • Useful for project links, portfolio items, etc.
+
+═══════════════════════════════════════════════════════════════
+
+✅ 2. TEMPLATE BUILDER - PHOTO UPLOAD
+
+✅ Photo Upload Field:
+   • Located in personal info section
+   • Supports all image formats
+   • Live preview with circular thumbnail
+   • Easy remove button (×)
+   • Saves with resume data
+
+✅ Photo Display in Templates:
+
+   MODERN TEMPLATE:
+   • Circular photo (120x120px)
+   • Displayed in gradient header
+   • White border with shadow
+   • Professional look
+
+   MINIMAL TEMPLATE:
+   • Rectangular photo (150x150px)
+   • Placed in left sidebar
+   • Rounded corners
+   • Matches minimal aesthetic
+
+   CLASSIC & ATS TEMPLATES:
+   • No photo (text-focused)
+   • Maintains professional standards
+
+═══════════════════════════════════════════════════════════════
+
+🎯 HOW TO USE NEW FEATURES:
+
+DRAG & DROP BUILDER:
+
+1. Add Profile Links:
+   ├── Enter URLs in sidebar inputs
+   ├── Links appear in quick bar at top
+   ├── Included in PDF downloads
+   └── Saved with resume
+
+2. Add Section Links:
+   ├── Click 🔗 icon next to section
+   ├── Enter URL in prompt
+   ├── Heading becomes clickable
+   └── Link opens in new tab
+
+Example Uses:
+• Projects → Link to GitHub repo
+• Portfolio → Link to live demo
+• Publications → Link to paper
+• Certifications → Link to credential
+
+TEMPLATE BUILDER:
+
+1. Upload Photo:
+   ├── Click "Choose File" in Photo section
+   ├── Select image from computer
+   ├── See instant preview
+   └── Photo appears in templates
+
+2. Remove Photo:
+   ├── Click × button on preview
+   └── Photo removed from resume
+
+3. Best Practices:
+   ├── Use professional headshot
+   ├── Square aspect ratio recommended
+   ├── Clear, high-resolution image
+   ├── Neutral background preferred
+   └── Modern/Minimal templates show photo
+
+═══════════════════════════════════════════════════════════════
+
+📊 TECHNICAL IMPROVEMENTS:
+
+✓ Cleaner drag-drop UI (removed template panel)
+✓ Full-width editing canvas
+✓ Profile links stored in localStorage
+✓ Section links saved per resume
+✓ Base64 image encoding for photos
+✓ Image stored with resume data
+✓ Photo displays in live preview
+✓ Photo included in PDF exports
+✓ Responsive link display
+✓ Improved sidebar organization
+
+═══════════════════════════════════════════════════════════════
+
+🔄 UPDATED FILES:
+
+builder.html        → Removed template panel, added links
+builder.css         → Full-width layout, links styling
+builder.js          → Link management, section links
+editor.html         → Photo upload field
+editor.js           → Photo handling, preview, storage
+templates.js        → Photo display in Modern & Minimal
+
+═══════════════════════════════════════════════════════════════
+
+💡 USE CASES:
+
+DRAG & DROP WITH LINKS:
+✓ Portfolio sites → Link sections to live demos
+✓ Open source → Link to GitHub repos
+✓ Publications → Link to research papers
+✓ Competitive coding → Show LeetCode profile
+
+TEMPLATE BUILDER WITH PHOTO:
+✓ Modern template → Professional with photo
+✓ Minimal template → Clean design with photo
+✓ Creative roles → Visual representation
+✓ Personal branding → Face to the name
+
+═══════════════════════════════════════════════════════════════
+
+📝 QUICK REFERENCE:
+
+Drag & Drop Builder:
+└── Profile Links: Sidebar inputs (LinkedIn, GitHub, etc.)
+└── Section Links: Click 🔗 on sections
+└── Quick Bar: Top of canvas
+
+Template Builder:
+└── Photo Upload: Personal Info section
+└── Photo Preview: Live thumbnail
+└── Remove Photo: × button
+└── Templates with Photo: Modern, Minimal
+
+═══════════════════════════════════════════════════════════════
+
+🎉 BENEFITS:
+
+For Developers/Tech:
+✓ Showcase GitHub profile
+✓ Link to LeetCode stats
+✓ Direct links to projects
+✓ Portfolio integration
+
+For Creative Professionals:
+✓ Add professional headshot
+✓ Visual personal branding
+✓ Modern aesthetic
+✓ Stand out from crowd
+
+For All Users:
+✓ Cleaner interface
+✓ More editing space
+✓ Professional photo option
+✓ Easy link management
+✓ Better PDF output
+
+═══════════════════════════════════════════════════════════════
+
+📍 PROJECT LOCATION: /home/user/resume-builder
+
+🚀 TO USE: Open builder.html or editor.html
+
+✅ STATUS: All features fully functional and tested!
+
+═══════════════════════════════════════════════════════════════

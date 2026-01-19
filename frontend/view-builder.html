@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume View</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .view-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        .view-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .resume-view {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .resume-view h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1e293b;
+        }
+        .resume-section {
+            margin-bottom: 25px;
+        }
+        .resume-section h3 {
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            color: #1e293b;
+            font-size: 1.3rem;
+        }
+        .section-body {
+            line-height: 1.8;
+            color: #475569;
+        }
+        .not-found {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .not-found h1 {
+            font-size: 3rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Resume Builder</div>
+        <div class="nav-links">
+            <a href="index.html">Create Resume</a>
+        </div>
+    </nav>
+
+    <div class="view-container">
+        <div class="view-actions">
+            <button class="btn-primary" onclick="downloadResume()">Download PDF</button>
+        </div>
+        
+        <div id="resumeView" class="resume-view"></div>
+        
+        <div id="notFound" class="not-found" style="display: none;">
+            <h1>404</h1>
+            <p>Resume not found</p>
+            <a href="index.html" class="btn-primary" style="margin-top: 2rem;">Create Your Resume</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const resumeId = urlParams.get('id');
+            
+            if (!resumeId) {
+                showNotFound();
+                return;
+            }
+            
+            const resumes = JSON.parse(localStorage.getItem('resumes') || '[]');
+            const resume = resumes.find(r => r.id === resumeId);
+            
+            if (!resume || resume.builderType !== 'drag-drop') {
+                showNotFound();
+                return;
+            }
+            
+            // Display resume
+            const view = document.getElementById('resumeView');
+            view.innerHTML = `
+                <h1>${resume.title || 'My Resume'}</h1>
+                ${resume.resumeHTML.replace(/<div class="section-actions">[\s\S]*?<\/div>/g, '')}
+            `;
+            
+            // Remove contenteditable attributes
+            view.querySelectorAll('[contenteditable]').forEach(el => {
+                el.removeAttribute('contenteditable');
+            });
+            
+            window.currentResume = resume;
+        });
+        
+        function showNotFound() {
+            document.getElementById('resumeView').style.display = 'none';
+            document.querySelector('.view-actions').style.display = 'none';
+            document.getElementById('notFound').style.display = 'block';
+        }
+        
+        function downloadResume() {
+            const resume = window.currentResume;
+            if (!resume) return;
+            
+            const element = document.getElementById('resumeView');
+            const printWindow = window.open("", "", "width=900,height=700");
+
+            printWindow.document.write(`
+                <html>
+                <head>
+                <title>${resume.title || 'My Resume'}</title>
+                <style>
+                    body { 
+                    font-family: 'Arial', sans-serif; 
+                    padding: 40px;
+                    max-width: 850px;
+                    margin: 0 auto;
+                    color: #333;
+                    }
+                    .resume-section {
+                    margin-bottom: 25px;
+                    }
+                    h1 {
+                    text-align: center;
+                    margin-bottom: 30px;
+                    color: #1e293b;
+                    }
+                    h3 { 
+                    border-bottom: 2px solid #3b82f6;
+                    padding-bottom: 8px;
+                    margin-bottom: 12px;
+                    color: #1e293b;
+                    font-size: 1.3rem;
+                    }
+                    .section-body {
+                    line-height: 1.8;
+                    color: #475569;
+                    }
+                    @media print {
+                    body { padding: 20px; }
+                    }
+                </style>
+                </head>
+                <body>
+                ${element.innerHTML}
+                </body>
+                </html>
+            `);
+
+            printWindow.document.close();
+            printWindow.focus();
+            
+            setTimeout(() => {
+                printWindow.print();
+            }, 250);
+        }
+    </script>
+</body>
+</html>

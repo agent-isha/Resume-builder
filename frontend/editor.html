@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Editor</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Resume Builder</div>
+        <div class="nav-links">
+            <a href="index.html">Templates</a>
+            <a href="profile.html">My Resumes</a>
+            <button class="btn-primary" onclick="saveResume()">Save Resume</button>
+        </div>
+    </nav>
+
+    <div class="editor-container">
+        <!-- Left Panel: Form Inputs -->
+        <div class="form-panel">
+            <h2>Resume Information</h2>
+            
+            <!-- Personal Info -->
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <input type="text" id="fullName" placeholder="Full Name" required>
+                <input type="text" id="jobTitle" placeholder="Job Title / Professional Title">
+                <input type="email" id="email" placeholder="Email">
+                <input type="tel" id="phone" placeholder="Phone">
+                <input type="text" id="location" placeholder="Location">
+                <input type="text" id="linkedin" placeholder="LinkedIn URL">
+                <input type="text" id="portfolio" placeholder="Portfolio/Website">
+            </div>
+
+            <!-- Profile Photo -->
+            <div class="form-section">
+                <h3>Profile Photo (Optional)</h3>
+                <input type="file" id="photoUpload" accept="image/*" style="margin-bottom: 10px;">
+                <div id="photoPreview" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- Professional Summary -->
+            <div class="form-section">
+                <h3>Professional Summary</h3>
+                <textarea id="summary" rows="4" placeholder="Write a brief professional summary..."></textarea>
+            </div>
+
+            <!-- Education -->
+            <div class="form-section">
+                <h3>Education</h3>
+                <div id="educationList"></div>
+                <button class="btn-add" onclick="addEducation()">+ Add Education</button>
+            </div>
+
+            <!-- Experience -->
+            <div class="form-section">
+                <h3>Work Experience</h3>
+                <div id="experienceList"></div>
+                <button class="btn-add" onclick="addExperience()">+ Add Experience</button>
+            </div>
+
+            <!-- Skills -->
+            <div class="form-section">
+                <h3>Skills</h3>
+                <textarea id="skills" rows="3" placeholder="Enter skills separated by commas (e.g., JavaScript, Python, React)"></textarea>
+            </div>
+
+            <!-- Projects -->
+            <div class="form-section">
+                <h3>Projects</h3>
+                <div id="projectsList"></div>
+                <button class="btn-add" onclick="addProject()">+ Add Project</button>
+            </div>
+
+            <!-- Certifications -->
+            <div class="form-section">
+                <h3>Certifications</h3>
+                <div id="certificationsList"></div>
+                <button class="btn-add" onclick="addCertification()">+ Add Certification</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Live Preview -->
+        <div class="preview-panel">
+            <div class="preview-controls">
+                <button class="btn-secondary" onclick="downloadPDF()">Download PDF</button>
+                <button class="btn-secondary" onclick="shareResume()">Share Link</button>
+            </div>
+            <div id="resumePreview" class="resume-preview"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/templates.js"></script>
+</body>
+</html>

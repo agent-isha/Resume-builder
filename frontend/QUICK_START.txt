@@ -1,0 +1,104 @@
+=============================================
+RESUME BUILDER - QUICK START GUIDE
+=============================================
+
+📂 PROJECT LOCATION: /home/user/resume-builder
+
+🚀 HOW TO RUN:
+
+Option 1: Direct File Access
+   - Simply open index.html in your web browser
+   - Navigate to the folder and double-click index.html
+
+Option 2: Local Server (Recommended)
+   - Open terminal in the project folder
+   - Run: python3 -m http.server 8000
+   - Open browser: http://localhost:8000
+
+=============================================
+🎯 FEATURES INCLUDED:
+=============================================
+
+✅ Template Selection
+   - 4 professional templates (Classic, Modern, Minimal, ATS)
+   - Click template to start editing
+
+✅ Resume Editor
+   - Fill in personal info, education, experience
+   - Add projects, skills, certifications
+   - Live preview as you type
+
+✅ PDF Download
+   - One-click PDF export
+   - Professional formatting maintained
+
+✅ Save & Edit
+   - Auto-save to browser localStorage
+   - Edit anytime from Profile page
+
+✅ Share Links
+   - Generate shareable URLs
+   - Anyone can view/download via link
+
+✅ Profile Dashboard
+   - View all your resumes
+   - Edit, copy, delete actions
+   - See last update dates
+
+=============================================
+📁 FILE STRUCTURE:
+=============================================
+
+index.html      → Homepage (template selection)
+editor.html     → Resume editor with forms
+profile.html    → Dashboard to manage resumes
+view.html       → Public view for shared links
+
+css/
+  styles.css    → Global styles
+  editor.css    → Editor page styles
+  profile.css   → Profile page styles
+
+js/
+  main.js       → Homepage logic
+  editor.js     → Editor functionality
+  profile.js    → Dashboard functionality
+  templates.js  → Resume template generators
+
+images/         → Template preview images
+
+=============================================
+🔄 WORKFLOW:
+=============================================
+
+1. Open index.html
+2. Click a template (Classic/Modern/Minimal/ATS)
+3. Fill in your information in the editor
+4. See live preview on the right
+5. Click "Save Resume" to save
+6. Click "Download PDF" to export
+7. Click "Share Link" to generate URL
+8. Go to "My Resumes" to manage all resumes
+
+=============================================
+💡 PRO TIPS:
+=============================================
+
+- Use "My Resumes" page to create multiple versions
+- Duplicate a resume to create variations
+- ATS template is best for online applications
+- Modern/Classic templates for direct submissions
+- All data is stored locally in your browser
+- No internet needed after initial load
+
+=============================================
+🔧 CUSTOMIZATION:
+=============================================
+
+Want to modify?
+- Edit css/ files for styling changes
+- Edit js/templates.js to modify templates
+- All code is vanilla HTML/CSS/JS
+- No build process required
+
+=============================================

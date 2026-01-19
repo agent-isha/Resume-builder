@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume View</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .view-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        .view-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .resume-view {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .not-found {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .not-found h1 {
+            font-size: 3rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Resume Builder</div>
+        <div class="nav-links">
+            <a href="index.html">Create Resume</a>
+        </div>
+    </nav>
+
+    <div class="view-container">
+        <div class="view-actions">
+            <button class="btn-primary" onclick="downloadResume()">Download PDF</button>
+        </div>
+        
+        <div id="resumeView" class="resume-view"></div>
+        
+        <div id="notFound" class="not-found" style="display: none;">
+            <h1>404</h1>
+            <p>Resume not found</p>
+            <a href="index.html" class="btn-primary" style="margin-top: 2rem;">Create Your Resume</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="js/templates.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const resumeId = urlParams.get('id');
+            
+            if (!resumeId) {
+                showNotFound();
+                return;
+            }
+            
+            const resumes = JSON.parse(localStorage.getItem('resumes') || '[]');
+            const resume = resumes.find(r => r.id === resumeId);
+            
+            if (!resume) {
+                showNotFound();
+                return;
+            }
+            
+            // Update page title
+            document.title = `${resume.data.fullName || 'Resume'} - Resume View`;
+            
+            // Display resume
+            const view = document.getElementById('resumeView');
+            view.innerHTML = generateResume(resume.template, resume.data);
+            
+            window.currentResume = resume;
+        });
+        
+        function showNotFound() {
+            document.getElementById('resumeView').style.display = 'none';
+            document.querySelector('.view-actions').style.display = 'none';
+            document.getElementById('notFound').style.display = 'block';
+        }
+        
+        function downloadResume() {
+            const resume = window.currentResume;
+            if (!resume) return;
+            
+            const element = document.getElementById('resumeView');
+            
+            const opt = {
+                margin: 0.5,
+                filename: `${resume.data.fullName || 'resume'}_${Date.now()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>

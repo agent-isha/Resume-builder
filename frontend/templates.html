@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Choose Template</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Resume Builder</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="profile.html">My Resumes</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <h1>Choose Your Template</h1>
+            <p>Select a professional template to get started</p>
+        </header>
+
+        <div class="templates-section">
+            <div class="templates-grid">
+                <div class="template-card" data-template="classic" onclick="selectTemplate('classic')">
+                    <img src="images/4f41c055-0d1b-4024-b2b3-cd17484449b8.webp" alt="Classic Template">
+                    <div class="template-info">
+                        <h3>Classic</h3>
+                        <p>Traditional and professional</p>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="modern" onclick="selectTemplate('modern')">
+                    <img src="images/6cc3dd8c-73c1-4265-8de2-ecf31ad9f633.png" alt="Modern Template">
+                    <div class="template-info">
+                        <h3>Modern</h3>
+                        <p>Clean and contemporary</p>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="minimal" onclick="selectTemplate('minimal')">
+                    <img src="images/49cc6186-071c-4aa2-87fc-84a3ef9f6f2a.png" alt="Minimal Template">
+                    <div class="template-info">
+                        <h3>Minimal</h3>
+                        <p>Simple and elegant</p>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="ats" onclick="selectTemplate('ats')">
+                    <img src="images/04c2e7bf-fc54-4d85-bf54-cbf715fc1361.png" alt="ATS Friendly Template">
+                    <div class="template-info">
+                        <h3>ATS Friendly</h3>
+                        <p>Optimized for applicant tracking systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

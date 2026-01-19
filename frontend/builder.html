@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Resume Builder</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/builder.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Resume Builder</div>
+        <div class="brand-subtitle">Drag & Drop</div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+            <h4>Add Profile Links</h4>
+            <input type="url" id="linkedinLink" placeholder="LinkedIn URL" />
+            <input type="url" id="githubLink" placeholder="GitHub URL" />
+            <input type="url" id="leetcodeLink" placeholder="LeetCode URL" />
+            <input type="email" id="gmailLink" placeholder="Gmail" />
+            <input type="url" id="portfolioLink" placeholder="Portfolio URL" />
+        </div>
+
+        <nav class="sections">
+            <h4 style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 10px;">Drag Sections</h4>
+            <button class="section-btn" draggable="true">Personal Info</button>
+            <button class="section-btn" draggable="true">Education</button>
+            <button class="section-btn" draggable="true">Skills</button>
+            <button class="section-btn" draggable="true">Projects</button>
+            <button class="section-btn" draggable="true">Experience</button>
+            <button class="section-btn" draggable="true">Work Experience</button>
+            <button class="section-btn" draggable="true">Achievements</button>
+            <button class="section-btn" draggable="true">Certifications</button>
+            <button class="section-btn" draggable="true">Leadership</button>
+            <button class="section-btn" draggable="true">Extra Curricular Activities</button>
+            <button class="section-btn" draggable="true">Volunteer Experience</button>
+            <button class="section-btn" draggable="true">Internships</button>
+        </nav>
+
+        <div class="controls">
+            <button id="clear" class="control-btn">Clear All</button>
+            <button id="saveResumeBtn" class="control-btn save-btn">Save Resume</button>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-fullwidth">
+        <header class="topbar">
+            <input id="titleInput" placeholder="Resume Title (e.g., John Doe Resume)">
+            <div class="topbar-actions">
+                <button id="download" class="btn-icon-top">📥 Download PDF</button>
+                <button id="shareBtn" class="btn-icon-top">🔗 Share</button>
+                <a href="profile.html" class="btn-icon-top">👤 Profile</a>
+            </div>
+        </header>
+
+        <!-- Quick Links Display -->
+        <div id="quickLinks" class="quick-links"></div>
+
+        <p class="drag-hint" id="dragHint">Drag sections from the left sidebar and drop here to build your resume</p>
+
+        <div class="preview" id="dropzone"></div>
+    </main>
+
+    <script src="js/builder.js"></script>
+
+</body>
+</html>
